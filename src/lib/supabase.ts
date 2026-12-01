@@ -6,8 +6,10 @@ import { AppState } from 'react-native';
 
 import { isWeb, webJpeg, type Picked } from './platform';
 
-const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
-const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
+import { cfg } from './config';
+
+const url = cfg.url.replace(/\/$/, '');
+const key = cfg.key;
 export const supabaseConfigured = url.startsWith('https://') && key.length > 20;
 
 export const supabase = createClient(url || 'https://placeholder.supabase.co', key || 'placeholder', {

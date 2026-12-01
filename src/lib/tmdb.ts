@@ -1,5 +1,7 @@
 // The Movie Database (TMDB): posters, search, where-to-watch, and "popular on" charts.
-const TOKEN = process.env.EXPO_PUBLIC_TMDB_TOKEN ?? '';
+import { cfg } from './config';
+
+const TOKEN = cfg.tmdb;
 export const tmdbConfigured = TOKEN.length > 30;
 
 export type MediaType = 'movie' | 'tv';

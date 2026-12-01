@@ -7,7 +7,9 @@ import { Avatar, Btn, Field, H2, Loading, P, Score, s } from '@/components/ui';
 import { scored, tasteMatch } from '@/lib/rank';
 import { loadCouple, useSession, type CoupleData, type Profile } from '@/lib/session';
 import { supabase, uploadPhoto } from '@/lib/supabase';
-import { appLink, say, shareText } from '@/lib/platform';
+import { isWeb, say, shareText } from '@/lib/platform';
+import { setupCode } from '@/lib/config';
+import { inviteText } from '@/screens/onboarding';
 import { useT } from '@/lib/theme';
 
 export default function Us() {
@@ -74,7 +76,7 @@ export default function Us() {
           </View>
         </View>
         {!partner ? (
-          <Btn title={`Invite partner · code ${couple.invite_code}`} icon="share-outline" onPress={() => shareText(`Join me on Reel Love — our code is ${couple.invite_code}. ${appLink()}`)} />
+          <Btn title={`Invite partner · code ${couple.invite_code}`} icon="share-outline" onPress={() => shareText(inviteText(couple.invite_code))} />
         ) : null}
         <P mute small>Tap your photo to change it.</P>
       </View>
@@ -119,6 +121,14 @@ export default function Us() {
         </View>
       ))}
       <P mute small style={{ marginTop: 8 }}>Your username is @{me.username}.</P>
+
+      {isWeb ? (
+        <>
+          <H2>Setup code</H2>
+          <P mute small>Send this to your partner so their app connects to yours without typing keys.</P>
+          <Btn title="Copy setup code" kind="ghost" icon="copy-outline" style={{ marginTop: 8 }} onPress={() => shareText(setupCode())} />
+        </>
+      ) : null}
 
       <Btn title="Sign out" kind="outline" style={{ marginTop: 30 }} onPress={() => supabase.auth.signOut()} />
     </ScrollView>
