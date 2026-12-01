@@ -1,56 +1,35 @@
-# Welcome to your Expo app 👋
+# Double Feature
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A couples app for ranking movies and shows, built the way Beli ranks restaurants:
+- **His, hers and ours lists**, each with Want to watch and Ranked tabs.
+- **Beli-style ranking**: Loved it / It was fine / Didn't like it, then "which did you like more?" picks to get a score out of 10.
+- **Where you watched**: the title's real streaming services, Theater and other options, plus a free-text location.
+- **Snack or date-night photo** on every ranking.
+- **Daily Pick 'Em** with a streak.
+- **Social feed**: likes, comments, following friends, and a taste-match %.
+- **Top 10 tab** for Netflix, Prime Video, Max, Disney+, Hulu, Apple TV, Paramount+ and Peacock, with real posters.
 
-## Get started
+It runs as a home-screen app on iPhone or Android. You install it from Safari, with no App Store and no computer needed.
 
-1. Install dependencies
+## Setup (all on your phone)
 
-   ```bash
-   npm install
-   ```
+1. **Supabase (free):** sign up at supabase.com and create a project.
+   - Open **SQL Editor**, paste all of `supabase/schema.sql`, and tap **Run**.
+   - Go to **Authentication → Sign In / Providers → Email** and turn **off** "Confirm email."
+   - Go to **Project Settings → API Keys** and copy the **Project URL** and the **anon / publishable** key.
+2. **TMDB (free):** sign up at themoviedb.org, then go to **Settings → API**. Copy the long **API Read Access Token**.
+3. **GitHub (free):** in this repo, open **Settings → Secrets and variables → Actions** and add three repository secrets:
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+   - `TMDB_TOKEN`
+4. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+5. Go to **Actions → Build and publish the app → Run workflow**. It takes about 3 minutes.
+6. Open `https://YOUR-GITHUB-NAME.github.io/double-feature/` in Safari. Tap **Share → Add to Home Screen**, then open it from your home screen.
 
-2. Start the app
+Every change pushed to `main` rebuilds the app automatically.
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Good to know
+- **Where the data comes from:** "Top 10" ranks titles by TMDB's live popularity among titles streaming on each service in the US. The services don't publish official viewing numbers. Streaming availability comes from JustWatch via TMDB.
+- **Your keys:** they end up inside the web app, which is normal for these two kinds of key. The Supabase anon key is designed to be public, and your data is protected by the row-level security in `schema.sql`. Never use the Supabase **service_role** key here.
+- **If you sell it:** TMDB is free for personal and non-commercial use. A commercial app needs TMDB's commercial terms.
+- **Native app later:** the same code builds an App Store app with Expo (`eas build`). That needs an Apple Developer account ($99/year).
