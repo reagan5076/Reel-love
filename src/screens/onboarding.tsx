@@ -30,7 +30,7 @@ export function Logo() {
         <View style={{ position: 'absolute', left: 0, top: 6, width: 20, height: 26, borderRadius: 5, backgroundColor: t.me, transform: [{ rotate: '-8deg' }] }} />
         <View style={{ position: 'absolute', left: 12, top: 2, width: 20, height: 26, borderRadius: 5, backgroundColor: t.partner, transform: [{ rotate: '8deg' }] }} />
       </View>
-      <Text style={{ color: t.ink, fontSize: 24, fontWeight: '900', letterSpacing: -0.5 }}>Double Feature</Text>
+      <Text style={{ color: t.ink, fontSize: 24, fontWeight: '900', letterSpacing: -0.5 }}>Reel Love</Text>
     </View>
   );
 }
@@ -60,8 +60,8 @@ export function AuthScreen() {
   }
   return (
     <Shell>
-      <H1>Rank what you watch. Together.</H1>
-      <P mute>His list, her list, our list — plus a daily Pick 'Em so you stop scrolling and start watching.</P>
+      <H1>Stop scrolling. Start watching.</H1>
+      <P mute>His list, her list, our list — and a daily Reel Deal that settles what you're watching tonight in under a minute.</P>
       <Seg options={[{ key: 'up', label: 'Create account' }, { key: 'in', label: 'Sign in' }]} value={mode} onChange={setMode} />
       <Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" textContentType="emailAddress" />
       <Field label="Password" value={pw} onChangeText={setPw} secureTextEntry autoComplete={mode === 'up' ? 'new-password' : 'current-password'} textContentType={mode === 'up' ? 'newPassword' : 'password'} />
@@ -123,7 +123,7 @@ export function CoupleSetup() {
           <Text style={{ color: t.red, fontSize: 40, fontWeight: '900', letterSpacing: 6 }}>{made}</Text>
         </View>
         <P mute>They open the link, add it to their home screen, make an account, tap "Join with a code" and type it in.</P>
-        <Btn title="Share code" kind="ghost" icon="share-outline" onPress={() => shareText(`Join me on Double Feature — our code is ${made}. ${appLink()}`)} />
+        <Btn title="Share code" kind="ghost" icon="share-outline" onPress={() => shareText(`Join me on Reel Love — our code is ${made}. ${appLink()}`)} />
         <Btn title="Done" onPress={refresh} />
       </Shell>
     );

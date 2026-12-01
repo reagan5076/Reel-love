@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Double Feature",
-    "slug": "double-feature",
+    "name": "Reel Love",
+    "slug": "reel-love",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "doublefeature",
+    "scheme": "reellove",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -36,7 +36,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Double Feature uses your photos so you can add snack and date-night pics to your posts."
+          "photosPermission": "Reel Love uses your photos so you can add snack and date-night pics to your posts."
         }
       ]
     ],

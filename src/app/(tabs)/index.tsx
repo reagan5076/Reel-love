@@ -149,7 +149,7 @@ export default function PickEm() {
       <H1 style={{ marginTop: 4 }}>What are we watching tonight?</H1>
       <P mute style={{ marginTop: 8 }}>Five quick head-to-heads each. Your picks plus {partner ? `${partner.display_name}'s` : "your partner's"} add up to tonight's winner.</P>
       {cands.length < 2 ? (
-        <Empty text="Add at least two titles to your lists and Pick 'Em will start matching them up." action="Add titles" onAction={() => router.push('/search')} />
+        <Empty text="Add at least two titles to your lists and Reel Deal will start matching them up." action="Add titles" onAction={() => router.push('/search')} />
       ) : (
         <>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginVertical: 18 }}>
@@ -157,7 +157,7 @@ export default function PickEm() {
             <Text style={{ color: t.red, fontWeight: '900', fontSize: 18 }}>VS</Text>
             <PickCard t={cands[1]} />
           </View>
-          <Btn title={theirs ? `Play — ${partner?.display_name ?? 'they'} already picked` : "Start tonight's Pick 'Em"} onPress={() => setRound({ cands, i: 0, picks: [] })} />
+          <Btn title={theirs ? `Play — ${partner?.display_name ?? 'they'} already picked` : "Start tonight's Reel Deal"} onPress={() => setRound({ cands, i: 0, picks: [] })} />
           <P mute small style={{ textAlign: 'center', marginTop: 8 }}>{cands.length} contenders from your lists</P>
         </>
       )}

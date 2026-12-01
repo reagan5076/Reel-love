@@ -74,7 +74,7 @@ export default function Us() {
           </View>
         </View>
         {!partner ? (
-          <Btn title={`Invite partner · code ${couple.invite_code}`} icon="share-outline" onPress={() => shareText(`Join me on Double Feature — our code is ${couple.invite_code}. ${appLink()}`)} />
+          <Btn title={`Invite partner · code ${couple.invite_code}`} icon="share-outline" onPress={() => shareText(`Join me on Reel Love — our code is ${couple.invite_code}. ${appLink()}`)} />
         ) : null}
         <P mute small>Tap your photo to change it.</P>
       </View>

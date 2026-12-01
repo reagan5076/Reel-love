@@ -48,7 +48,7 @@ export function tasteMatch(a: RankRow[], b: RankRow[]) {
   return { pct: Math.round(100 - (diff.reduce((x, y) => x + y, 0) / shared.length) * 10), shared: shared.length, split };
 }
 
-/** Deterministic shuffle so both partners get the same Pick 'Em matchups each day. */
+/** Deterministic shuffle so both partners get the same Reel Deal matchups each day. */
 export function seeded<T>(arr: T[], seed: string) {
   let h = 7;
   for (const c of seed) h = (h * 31 + c.charCodeAt(0)) | 0;

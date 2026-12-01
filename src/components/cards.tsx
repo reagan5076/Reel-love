@@ -40,7 +40,7 @@ export function PostCard({ post, onOpen }: { post: PostRow; onOpen?: () => void 
   const { me } = useSession();
   const [likes, setLikes] = useState(post.likes.map((l) => l.user_id));
   const liked = !!me && likes.includes(me.id);
-  const verb = post.kind === 'rank' ? 'ranked' : post.kind === 'pick' ? "won tonight's Pick 'Em:" : post.caption === 'Added to our list' ? 'added to their couple list' : 'wants to watch';
+  const verb = post.kind === 'rank' ? 'ranked' : post.kind === 'pick' ? "won tonight's Reel Deal:" : post.caption === 'Added to our list' ? 'added to their couple list' : 'wants to watch';
   const caption = post.kind === 'want' && post.caption === 'Added to our list' ? null : post.caption;
 
   async function toggle() {

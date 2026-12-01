@@ -1,11 +1,11 @@
-# Double Feature
+# Reel Love
 
-A couples app for ranking movies and shows, built the way Beli ranks restaurants:
+Reel Love helps couples decide what to watch together. Afterward, you rank what you watched, the way Beli ranks restaurants.
+- **Daily Reel Deal**: you each do five quick head-to-heads from your shared watchlist, and the app crowns tonight's pick. It tracks a streak.
 - **His, hers and ours lists**, each with Want to watch and Ranked tabs.
 - **Beli-style ranking**: Loved it / It was fine / Didn't like it, then "which did you like more?" picks to get a score out of 10.
 - **Where you watched**: the title's real streaming services, Theater and other options, plus a free-text location.
 - **Snack or date-night photo** on every ranking.
-- **Daily Pick 'Em** with a streak.
 - **Social feed**: likes, comments, following friends, and a taste-match %.
 - **Top 10 tab** for Netflix, Prime Video, Max, Disney+, Hulu, Apple TV, Paramount+ and Peacock, with real posters.
 
@@ -24,7 +24,7 @@ It runs as a home-screen app on iPhone or Android. You install it from Safari, w
    - `TMDB_TOKEN`
 4. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
 5. Go to **Actions → Build and publish the app → Run workflow**. It takes about 3 minutes.
-6. Open `https://YOUR-GITHUB-NAME.github.io/double-feature/` in Safari. Tap **Share → Add to Home Screen**, then open it from your home screen.
+6. Open `https://YOUR-GITHUB-NAME.github.io/reel-love/` in Safari. Tap **Share → Add to Home Screen**, then open it from your home screen.
 
 Every change pushed to `main` rebuilds the app automatically.
 

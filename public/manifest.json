@@ -1,6 +1,6 @@
 {
-  "name": "Double Feature",
-  "short_name": "Double Feature",
+  "name": "Reel Love",
+  "short_name": "Reel Love",
   "description": "Rank movies and shows together, pick tonight's watch, and share date nights.",
   "start_url": "%BASE%/",
   "scope": "%BASE%/",

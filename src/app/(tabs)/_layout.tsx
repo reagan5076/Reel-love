@@ -22,7 +22,7 @@ export default function TabsLayout() {
         headerStyle: { backgroundColor: t.bg }, headerShadowVisible: false, headerTintColor: t.ink,
         headerTitleStyle: { fontWeight: '900', fontSize: 20 }, headerTitleAlign: 'left', headerRight: add,
       }}>
-      <Tabs.Screen name="index" options={{ title: "Pick 'Em", tabBarIcon: icon('flash') }} />
+      <Tabs.Screen name="index" options={{ title: 'Reel Deal', tabBarIcon: icon('flash') }} />
       <Tabs.Screen name="lists" options={{ title: 'Lists', tabBarIcon: icon('list') }} />
       <Tabs.Screen name="top" options={{ title: 'Top 10', tabBarIcon: icon('trophy') }} />
       <Tabs.Screen name="feed" options={{ title: 'Feed', tabBarIcon: icon('people') }} />
