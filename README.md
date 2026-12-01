@@ -13,20 +13,17 @@ It runs as a home-screen app on iPhone or Android. You install it from Safari, w
 
 ## Setup (all on your phone)
 
-1. **Supabase (free):** sign up at supabase.com and create a project.
-   - Open **SQL Editor**, paste all of `supabase/schema.sql`, and tap **Run**.
-   - Go to **Authentication → Sign In / Providers → Email** and turn **off** "Confirm email."
-   - Go to **Project Settings → API Keys** and copy the **Project URL** and the **anon / publishable** key.
-2. **TMDB (free):** sign up at themoviedb.org, then go to **Settings → API**. Copy the long **API Read Access Token**.
-3. **GitHub (free):** in this repo, open **Settings → Secrets and variables → Actions** and add three repository secrets:
-   - `SUPABASE_URL`
-   - `SUPABASE_ANON_KEY`
-   - `TMDB_TOKEN`
-4. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-5. Go to **Actions → Build and publish the app → Run workflow**. It takes about 3 minutes.
-6. Open `https://YOUR-GITHUB-NAME.github.io/reel-love/` in Safari. Tap **Share → Add to Home Screen**, then open it from your home screen.
+1. In this repo, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Go to **Actions → Build and publish the app → Run workflow**. It takes about 3 minutes.
+3. Open `https://reagan5076.github.io/Reel-love/` in Safari. Tap **Share → Add to Home Screen**, then open Reel Love from your Home Screen.
+4. The first time it opens, the app walks you through setup:
+   - **Supabase (free):** tap **Copy database setup**, paste it into Supabase's SQL Editor, and tap Run. Then paste your Project URL and anon key into the app.
+   - **TMDB (free):** paste your API Read Access Token into the app.
+5. Make an account, start your couple, then go to the **Us** tab. **Copy setup code** gives you a code to send your partner, so they skip the keys.
 
 Every change pushed to `main` rebuilds the app automatically.
+
+*(Optional: instead of typing keys in the app, add `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `TMDB_TOKEN` as Actions secrets. They're then built into the app.)*
 
 ## Good to know
 - **Where the data comes from:** "Top 10" ranks titles by TMDB's live popularity among titles streaming on each service in the US. The services don't publish official viewing numbers. Streaming availability comes from JustWatch via TMDB.
